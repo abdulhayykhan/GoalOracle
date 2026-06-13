@@ -1,0 +1,29 @@
+# Python
+backend/.venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/**/*.pyc
+backend/dev.db
+backend/seed_check.db
+backend/dev.db-journal
+backend/pip-cache/
+backend/models/
+
+# Secrets — never commit
+backend/.env
+frontend/.env.local
+frontend/.env.production
+
+# Next.js build output
+frontend/.next/
+frontend/node_modules/
+frontend/out/
+
+# Dataset — too large for GitHub
+dataset/*.csv
+dataset/*.zip
+
+# Misc
+*.log
+.DS_Store
+Thumbs.db

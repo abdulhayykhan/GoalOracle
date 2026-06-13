@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Dark theme (default) ─── */
+:root,
+[data-theme="dark"] {
+  --go-bg:            #0a0a0a;
+  --go-card:          #111827;
+  --go-card-hover:    #1a2332;
+  --go-navbar:        #0d1117;
+  --go-border:        #1f2937;
+  --go-text-primary:  #f9fafb;
+  --go-text-secondary:#9ca3af;
+  --go-accent:        #10b981;
+  --go-accent-dim:    rgba(16,185,129,0.2);
+  --go-accent-glow:   rgba(16,185,129,0.8);
+  --go-red:           #ef4444;
+  --go-red-dim:       rgba(239,68,68,0.2);
+  --go-amber:         #f59e0b;
+  --go-amber-dim:     rgba(245,158,11,0.08);
+  --go-amber-border:  rgba(245,158,11,0.3);
+  --go-secondary:     #f59e0b;
+}
+
+/* ─── Light / Pitch Day theme ─── */
+[data-theme="light"] {
+  --go-bg:            #f0f9f4;
+  --go-card:          #ffffff;
+  --go-card-hover:    #ecfdf5;
+  --go-navbar:        #064e3b;
+  --go-border:        #d1fae5;
+  --go-text-primary:  #0d1117;
+  --go-text-secondary:#4b6358;
+  --go-accent:        #059669;
+  --go-accent-dim:    rgba(5,150,105,0.15);
+  --go-accent-glow:   rgba(5,150,105,0.6);
+  --go-red:           #dc2626;
+  --go-red-dim:       rgba(220,38,38,0.12);
+  --go-amber:         #b45309;
+  --go-amber-dim:     rgba(180,83,9,0.08);
+  --go-amber-border:  rgba(180,83,9,0.3);
+  --go-secondary:     #b45309;
+}
+
+/* ─── Base body ─── */
+body {
+  background-color: var(--go-bg);
+  color: var(--go-text-primary);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ─── Navbar ─── */
+.navbar {
+  background-color: var(--go-navbar);
+  border-bottom: 1px solid var(--go-border);
+  transition: background-color 0.25s ease;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Override hardcoded Tailwind arbitrary-value classes in light mode
+   CSS escapes: [ → \[ , ] → \] , # → \#
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Card / surface backgrounds */
+[data-theme="light"] .bg-\[\#111827\]  { background-color: var(--go-card)       !important; }
+[data-theme="light"] .bg-\[\#0d1117\]  { background-color: var(--go-card)       !important; }
+[data-theme="light"] .bg-\[\#0a0a0a\]  { background-color: var(--go-bg)         !important; }
+[data-theme="light"] .bg-\[\#1f2937\]  { background-color: #e5f0eb              !important; }
+[data-theme="light"] .bg-\[\#1a2332\]  { background-color: var(--go-card-hover) !important; }
+
+/* Hover state */
+[data-theme="light"] .hover\:bg-\[\#1a2332\]:hover { background-color: var(--go-card-hover) !important; }
+[data-theme="light"] .hover\:bg-gray-800:hover     { background-color: var(--go-card-hover) !important; }
+
+/* Text colors */
+[data-theme="light"] .text-\[\#f9fafb\]  { color: var(--go-text-primary)   !important; }
+[data-theme="light"] .text-\[\#9ca3af\]  { color: var(--go-text-secondary) !important; }
+[data-theme="light"] .text-\[\#10b981\]  { color: var(--go-accent)         !important; }
+[data-theme="light"] .text-\[\#ef4444\]  { color: var(--go-red)            !important; }
+[data-theme="light"] .text-\[\#f59e0b\]  { color: var(--go-amber)          !important; }
+
+/* Accent background tints */
+[data-theme="light"] .bg-\[\#10b981\]\/20 { background-color: var(--go-accent-dim) !important; }
+[data-theme="light"] .bg-\[\#ef4444\]\/20 { background-color: var(--go-red-dim)    !important; }
+
+/* Borders */
+[data-theme="light"] .border-\[\#1f2937\]        { border-color: var(--go-border) !important; }
+[data-theme="light"] .border-\[\#10b981\]         { border-color: var(--go-accent) !important; }
+[data-theme="light"] .border-gray-800             { border-color: var(--go-border) !important; }
+[data-theme="light"] .border-gray-700             { border-color: var(--go-border) !important; }
+
+/* Dividers */
+[data-theme="light"] .divide-\[\#1f2937\] > * + * { border-color: var(--go-border) !important; }
+[data-theme="light"] .divide-gray-800 > * + *      { border-color: var(--go-border) !important; }
+
+/* Left-border accent on hover rows */
+[data-theme="light"] .hover\:border-\[\#10b981\]:hover { border-color: var(--go-accent) !important; }
+
+/* Monospace accent numbers */
+[data-theme="light"] .font-mono { color: inherit; }
+
+/* Navbar text in light mode (navbar is dark green, so keep text white) */
+[data-theme="light"] nav .text-\[\#f9fafb\]  { color: #ffffff !important; }
+[data-theme="light"] nav .text-\[\#9ca3af\]  { color: rgba(255,255,255,0.65) !important; }
+[data-theme="light"] nav .text-\[\#10b981\]  { color: #6ee7b7 !important; }
+
+/* Stat cards inline style overrides */
+[data-theme="light"] [style*="background-color: rgb(13, 17, 23)"]   { background-color: var(--go-card) !important; }
+[data-theme="light"] [style*="background-color: rgb(17, 24, 39)"]   { background-color: var(--go-card) !important; }
+
+/* Scrollbar in light mode */
+[data-theme="light"] ::-webkit-scrollbar-track { background: #e5f0eb; }
+[data-theme="light"] ::-webkit-scrollbar-thumb { background: #a7d7c5; border-radius: 4px; }
+
+/* ─── Smooth theme transition for all elements ─── */
+*, *::before, *::after {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease;
+}
+
+/* Disable transition on initial load to prevent flash */
+.no-transition, .no-transition * {
+  transition: none !important;
+}
+
+/* Recharts axis tick text - force dark in light mode */
+[data-theme="light"] .recharts-cartesian-axis-tick text,
+[data-theme="light"] .recharts-text {
+  fill: #1a3a2a !important;
+}
+[data-theme="light"] .recharts-cartesian-grid line {
+  stroke: #d1fae5 !important;
+}
+[data-theme="light"] .recharts-tooltip-wrapper .recharts-default-tooltip {
+  background-color: var(--go-card) !important;
+  border-color: var(--go-border) !important;
+  color: var(--go-text-primary) !important;
+}
+
+/* Gradient card (Top Contender) - override both from/to colors */
+[data-theme="light"] .bg-gradient-to-br {
+  background: var(--go-card) !important;
+}
+
+/* Navbar: force the forest-green background in light mode */
+[data-theme="light"] nav {
+  background-color: #064e3b !important;
+  border-bottom-color: #065f46 !important;
+}
+[data-theme="light"] nav a,
+[data-theme="light"] nav span {
+  color: #ffffff !important;
+}
+[data-theme="light"] nav .text-\[\#9ca3af\] {
+  color: rgba(255,255,255,0.65) !important;
+}
+[data-theme="light"] nav .text-\[\#10b981\] {
+  color: #6ee7b7 !important;
+}
+[data-theme="light"] nav .text-\[\#f9fafb\] {
+  color: #ffffff !important;
+}
+
+/* Gray utility classes used in team/third-place pages */
+[data-theme="light"] .bg-gray-900  { background-color: var(--go-card)       !important; }
+[data-theme="light"] .bg-gray-800  { background-color: #e5f0eb              !important; }
+[data-theme="light"] .text-white   { color: var(--go-text-primary)           !important; }
+[data-theme="light"] .text-gray-400 { color: var(--go-text-secondary)        !important; }
+[data-theme="light"] .text-gray-200 { color: var(--go-text-primary)          !important; }
+[data-theme="light"] .border-gray-800 { border-color: var(--go-border)        !important; }
+[data-theme="light"] .border-b.border-gray-800 { border-color: var(--go-border) !important; }
+[data-theme="light"] .bg-gray-900\/50 { background-color: rgba(5,150,105,0.12) !important; }
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

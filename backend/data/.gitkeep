@@ -1,0 +1,3 @@
+# Place the Kaggle international football results CSV here:
+#   data/results.csv
+# This file is gitignored if large. See README for download instructions.
